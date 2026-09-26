@@ -98,7 +98,7 @@ export default function SignUpPage() {
       setStep("otp");
       setOtp("");
       setOtpError(null);
-      setOtpSuccess("A 4-digit verification code has been sent to your email.");
+      setOtpSuccess("A 5-digit verification code has been sent to your email.");
       setResendCooldown(60);
     } catch (err: any) {
       console.error("Sign up error:", err);
@@ -117,8 +117,8 @@ export default function SignUpPage() {
   // Handle OTP verification
   const handleVerifyOtp = async (codeToVerify?: string) => {
     const finalCode = (codeToVerify || otp).trim();
-    if (!finalCode || finalCode.length < 4) {
-      setOtpError("Please enter the complete 4-digit verification code.");
+    if (!finalCode || finalCode.length < 5) {
+      setOtpError("Please enter the complete 5-digit verification code.");
       return;
     }
 
@@ -414,7 +414,7 @@ export default function SignUpPage() {
               Verify Your Email
             </h2>
             <p className="text-[15px] text-gray-500 leading-relaxed">
-              We&apos;ve sent a 4-digit code to{" "}
+              We&apos;ve sent a 5-digit code to{" "}
               <span className="font-semibold text-gray-800">{email}</span>. Please
               enter it below to activate your account.
             </p>
@@ -437,7 +437,7 @@ export default function SignUpPage() {
           <div className="space-y-6 pt-2">
             <div className="flex justify-center">
               <OtpInput
-                length={4}
+                length={5}
                 value={otp}
                 onChange={setOtp}
                 onComplete={(code) => handleVerifyOtp(code)}
@@ -448,7 +448,7 @@ export default function SignUpPage() {
             <button
               type="button"
               onClick={() => handleVerifyOtp()}
-              disabled={isVerifying || otp.length < 4}
+              disabled={isVerifying || otp.length < 5}
               className="w-full bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-semibold py-3.5 rounded-xl transition-all shadow-md hover:shadow-lg flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
             >
               {isVerifying ? (
