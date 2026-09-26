@@ -5,6 +5,9 @@ import {
   LoginCredentials,
   LoginResponseData,
   UserProfile,
+  CreateUserPayload,
+  VerifyOtpPayload,
+  ResendOtpPayload,
 } from "@/types/auth";
 
 /**
@@ -40,6 +43,48 @@ function getCookie(name: string): string | null {
  * Interacts with /auth/login and /users/profile endpoints
  */
 export const authService = {
+  /**
+   * Create new user business account
+   * POST /users/create
+   */
+  async createUser(payload: CreateUserPayload): Promise<ApiResponse<any>> {
+    return await api.post<ApiResponse<any>>("/users/create", payload);
+  },
+
+  /**
+   * Verify registration or reset OTP
+   * POST /auth/verify-otp
+   */
+  async verifyOtp(payload: VerifyOtpPayload): Promise<ApiResponse<any>> {
+    const response = await api.post<ApiResponse<any>>("/auth/verify-otp", {
+      email: payload.email,
+      oneTimeCode: Number(payload.oneTimeCode),
+    });
+
+    // If verification response includes access tokens, save session
+    if (response?.data?.accessToken) {
+      const { accessToken, refreshToken } = response.data;
+      storage.local.set("accessToken", accessToken);
+      storage.local.set("token", accessToken);
+      if (refreshToken) {
+        storage.local.set("refreshToken", refreshToken);
+      }
+      setCookie("accessToken", accessToken);
+      setCookie("token", accessToken);
+      api.setToken(accessToken);
+    }
+
+    return response;
+  },
+
+  /**
+   * Resend OTP verification code
+   * POST /auth/resend-otp
+   */
+  async resendOtp(payload: ResendOtpPayload): Promise<ApiResponse<any>> {
+    return await api.post<ApiResponse<any>>("/auth/resend-otp", payload);
+  },
+
   /**
    * Log in user with email and password
    */
