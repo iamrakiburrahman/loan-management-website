@@ -8,7 +8,7 @@ import { Zap, ShieldCheck, MapPin } from "lucide-react";
 export default function ContactHero() {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 25 }}
+      initial={false}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6 }}
       className="relative w-full aspect-[2.2/1] min-h-[360px] sm:min-h-[420px] md:min-h-[460px] rounded-[32px] overflow-hidden shadow-xl mb-12 flex items-center"

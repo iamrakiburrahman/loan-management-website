@@ -49,7 +49,7 @@ const Banner = () => {
         {/* Left Column - Heading & Content */}
         <div className="lg:col-span-6 flex flex-col items-start text-left z-10">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
           >
@@ -60,7 +60,7 @@ const Banner = () => {
           </motion.div>
 
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.15 }}
             className="mt-3 flex flex-col items-start leading-[0.92] tracking-wide"
@@ -83,7 +83,7 @@ const Banner = () => {
           </motion.div>
 
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.3 }}
           >
@@ -95,7 +95,7 @@ const Banner = () => {
           </motion.div>
 
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.4 }}
             className="flex flex-wrap gap-4 mt-6"
@@ -105,7 +105,18 @@ const Banner = () => {
                 Apply for Funding <ArrowRight className="w-5 h-5" />
               </button>
             </Link>
-            <Link href="/how-it-works">
+            <Link
+              href="/#how-it-works"
+              onClick={(e) => {
+                const el = document.getElementById("how-it-works");
+                if (el) {
+                  e.preventDefault();
+                  const y = el.getBoundingClientRect().top + window.pageYOffset - 85;
+                  window.scrollTo({ top: y, behavior: "smooth" });
+                  window.history.pushState(null, "", "/#how-it-works");
+                }
+              }}
+            >
               <button className="border border-gray-200 text-gray-700 hover:text-gray-900 hover:border-gray-300 bg-white font-semibold px-8 py-4 rounded-xl transition-all duration-300 active:scale-98 cursor-pointer text-base">
                 How It Works
               </button>
@@ -173,7 +184,7 @@ const Banner = () => {
 
           {/* Middle Image - Base Layer */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
+            initial={false}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.6, delay: 0.2 }}
             className="absolute left-[15%] top-[15%] w-[70%] h-[70%] z-10"
@@ -190,7 +201,7 @@ const Banner = () => {
 
           {/* Top Image - Overlapping Top Left */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.9, x: -10, y: -10 }}
+            initial={false}
             animate={{ opacity: 1, scale: 1, x: 0, y: 0 }}
             transition={{ duration: 0.6, delay: 0.4 }}
             className="absolute left-[0%] top-[0%] w-[36%] aspect-square z-20"
@@ -207,7 +218,7 @@ const Banner = () => {
 
           {/* Bottom Image - Overlapping Bottom Right */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.9, x: 10, y: 10 }}
+            initial={false}
             animate={{ opacity: 1, scale: 1, x: 0, y: 0 }}
             transition={{ duration: 0.6, delay: 0.6 }}
             className="absolute right-[0%] bottom-[0%] w-[48%] aspect-[1.35/1] z-20"

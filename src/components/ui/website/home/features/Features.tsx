@@ -17,9 +17,9 @@ export default function Features() {
           
           {/* Card 1: Growth without dilution */}
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
+            viewport={{ once: true, amount: 0.1 }}
             transition={{ duration: 0.6 }}
             className="bg-linear-to-br from-primary to-[#00349A] rounded-3xl p-8 sm:p-10 text-white flex flex-col justify-between min-h-[350px] shadow-[0_10px_35px_rgba(0,71,207,0.06)]"
           >
@@ -46,9 +46,9 @@ export default function Features() {
 
           {/* Card 2: Flexible Repayments */}
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
+            viewport={{ once: true, amount: 0.1 }}
             transition={{ duration: 0.6, delay: 0.15 }}
             className="bg-white rounded-3xl p-8 sm:p-10 border border-gray-100 grid grid-cols-1 sm:grid-cols-2 gap-8 items-center min-h-[350px] shadow-[0_10px_30px_rgba(0,0,0,0.015)] overflow-hidden"
           >
@@ -77,9 +77,9 @@ export default function Features() {
 
           {/* Card 3: Transparent Reporting */}
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-50px" }}
+            viewport={{ once: true, amount: 0.1 }}
             transition={{ duration: 0.6 }}
             className="bg-white rounded-3xl p-8 sm:p-10 border border-gray-100 flex flex-col justify-start min-h-[350px] shadow-[0_10px_30px_rgba(0,0,0,0.015)]"
           >
@@ -96,9 +96,9 @@ export default function Features() {
 
           {/* Card 4: Dark 3D Chart Image */}
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-50px" }}
+            viewport={{ once: true, amount: 0.1 }}
             transition={{ duration: 0.6, delay: 0.15 }}
             className="bg-linear-to-br from-[#011A47] to-[#023EAB] rounded-3xl border border-[#0A1D3F]/20 min-h-[350px] overflow-hidden shadow-[0_10px_35px_rgba(0,0,0,0.04)] relative"
           >
@@ -120,9 +120,9 @@ export default function Features() {
 
         {/* Bottom highlights summary section */}
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-50px" }}
+          viewport={{ once: true, amount: 0.1 }}
           transition={{ duration: 0.6, delay: 0.2 }}
           className="bg-white border border-gray-100 rounded-3xl p-8 md:p-10 shadow-[0_8px_30px_rgba(0,0,0,0.015)] mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-0 lg:divide-x lg:divide-gray-150"
         >

@@ -30,7 +30,7 @@ export default function Eligibility() {
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
+          viewport={{ once: true, amount: 0.1 }}
           transition={{ duration: 0.6 }}
           className="text-center max-w-3xl mb-16"
         >
@@ -49,9 +49,9 @@ export default function Eligibility() {
             return (
               <motion.div
                 key={req.title}
-                initial={{ opacity: 0, y: 30 }}
+                initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-50px" }}
+                viewport={{ once: true, amount: 0.1 }}
                 transition={{ duration: 0.55, delay: index * 0.12 }}
                 className="bg-white border border-gray-100 rounded-3xl p-8 sm:p-10 flex flex-col items-center text-center shadow-[0_4px_20px_rgba(0,0,0,0.01)] hover:shadow-[0_10px_30px_rgba(0,71,207,0.02)] transition-all duration-350 group"
               >

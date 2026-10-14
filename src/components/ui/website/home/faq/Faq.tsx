@@ -8,7 +8,7 @@ import faqService, { FaqItem, fallbackFaqs } from "@/lib/faqService";
 
 export default function Faq() {
   const [faqs, setFaqs] = useState<FaqItem[]>(fallbackFaqs);
-  const [isLoading, setIsLoading] = useState<boolean>(true);
+  const [isLoading, setIsLoading] = useState<boolean>(false);
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   useEffect(() => {
@@ -21,10 +21,6 @@ export default function Faq() {
         }
       } catch (err) {
         console.error("Error fetching FAQs:", err);
-      } finally {
-        if (mounted) {
-          setIsLoading(false);
-        }
       }
     };
 
@@ -48,7 +44,7 @@ export default function Faq() {
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
+          viewport={{ once: true, amount: 0.1 }}
           transition={{ duration: 0.6 }}
           className="text-center mb-12"
         >
@@ -86,7 +82,7 @@ export default function Faq() {
                   key={item._id || item.question || index}
                   initial={{ opacity: 0, y: 15 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: "-50px" }}
+                  viewport={{ once: true, amount: 0.1 }}
                   transition={{ duration: 0.4, delay: index * 0.05 }}
                   className="bg-white border border-blue-100/60 hover:border-blue-200 rounded-2xl shadow-[0_2px_12px_rgba(0,71,207,0.02)] transition-colors overflow-hidden"
                 >

@@ -1,10 +1,12 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { useApply } from "../ApplyContext";
-import { ArrowLeft, ArrowRight, Lock, Landmark, Loader2, CheckCircle2, ShieldAlert } from "lucide-react";
+import { ArrowLeft, ArrowRight, Lock, Landmark, Loader2, CheckCircle2, ShieldAlert, Check, RefreshCw } from "lucide-react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
+import payoutService, { StripeStatusData } from "@/lib/payoutService";
+import { toast } from "sonner";
 
 export default function BankingStep() {
   const { data, updateData, goToNextStep, goToPrevStep } = useApply();
@@ -12,6 +14,66 @@ export default function BankingStep() {
   const [showModal, setShowModal] = useState(false);
   const [modalStep, setModalStep] = useState<"select" | "connecting" | "success">("select");
   const [selectedBank, setSelectedBank] = useState("");
+
+  // Stripe Connect integration states
+  const [stripeStatus, setStripeStatus] = useState<StripeStatusData | null>(null);
+  const [isLoadingStatus, setIsLoadingStatus] = useState<boolean>(true);
+  const [isOnboarding, setIsOnboarding] = useState<boolean>(false);
+
+  // Check Stripe Connect status on mount
+  useEffect(() => {
+    let isMounted = true;
+    const checkStripeStatus = async () => {
+      setIsLoadingStatus(true);
+      try {
+        const res = await payoutService.getStripeStatus();
+        if (isMounted && res && res.data) {
+          setStripeStatus(res.data);
+          // If already connected with payouts/details, auto-populate bank info if empty
+          if (res.data.connected && (res.data.detailsSubmitted || res.data.payoutsEnabled)) {
+            if (!data.bankName) {
+              updateData({
+                bankName: "Stripe Verified Account",
+              });
+            }
+          }
+        }
+      } catch (err: any) {
+        console.warn("Could not check Stripe status:", err);
+      } finally {
+        if (isMounted) {
+          setIsLoadingStatus(false);
+        }
+      }
+    };
+
+    checkStripeStatus();
+    return () => {
+      isMounted = false;
+    };
+  }, []);
+
+  const handleConnectStripe = async () => {
+    setIsOnboarding(true);
+    try {
+      const res = await payoutService.createStripeOnboard();
+      if (res?.data?.url) {
+        toast.success("Redirecting to Stripe Onboarding...");
+        window.location.href = res.data.url;
+      } else {
+        toast.error("Failed to generate Stripe onboarding link. Please try again.");
+      }
+    } catch (err: any) {
+      console.error("Stripe onboarding error:", err);
+      const msg =
+        err?.data?.message ||
+        err?.message ||
+        "Failed to initiate Stripe onboarding. Please make sure you are logged in.";
+      toast.error(msg);
+    } finally {
+      setIsOnboarding(false);
+    }
+  };
 
   const validate = () => {
     // Paused validation for development
@@ -43,9 +105,7 @@ export default function BankingStep() {
   };
 
   const triggerOpenBanking = () => {
-    setSelectedBank("");
-    setModalStep("select");
-    setShowModal(true);
+    handleConnectStripe();
   };
 
   const selectBank = (bank: string) => {
@@ -88,6 +148,11 @@ export default function BankingStep() {
     { name: "Revolut", color: "bg-slate-50 text-slate-700 border-slate-200" },
   ];
 
+  const isStripeConnected = Boolean(
+    stripeStatus?.connected &&
+      (stripeStatus?.chargesEnabled || stripeStatus?.payoutsEnabled || stripeStatus?.detailsSubmitted)
+  );
+
   return (
     <div className="max-w-4xl mx-auto">
       <form onSubmit={handleContinue} className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
@@ -102,30 +167,72 @@ export default function BankingStep() {
           </p>
 
           <div className="mt-8 space-y-6">
-            {/* Open Banking Card Banner */}
-            <div className="bg-[#F1F5FB]/40 border border-blue-50/70 p-5 rounded-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-              <div className="flex items-center gap-3">
-                <div className="w-11 h-11 bg-primary text-white rounded-2xl flex items-center justify-center shrink-0 shadow-sm shadow-blue-100">
-                  <Landmark className="w-5.5 h-5.5" />
+            {/* Open Banking / Stripe Connect Card Banner */}
+            {isStripeConnected ? (
+              <div className="bg-emerald-50/70 border border-emerald-200 p-5 rounded-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                <div className="flex items-center gap-3">
+                  <div className="w-11 h-11 bg-emerald-600 text-white rounded-2xl flex items-center justify-center shrink-0 shadow-sm shadow-emerald-200">
+                    <CheckCircle2 className="w-6 h-6" />
+                  </div>
+                  <div>
+                    <div className="flex items-center gap-2">
+                      <h3 className="text-sm font-bold text-slate-800">
+                        Stripe Payout Account Connected
+                      </h3>
+                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200">
+                        Verified
+                      </span>
+                    </div>
+                    <p className="text-xs font-semibold text-slate-500 mt-0.5">
+                      {stripeStatus?.accountId ? `Account: ${stripeStatus.accountId}` : "Ready for automated disbursements"}
+                    </p>
+                  </div>
                 </div>
-                <div>
-                  <h3 className="text-sm font-bold text-slate-800">
-                    Connect via Open Banking
-                  </h3>
-                  <p className="text-xs font-semibold text-slate-400 mt-0.5">
-                    Verification in seconds. No manual entry needed.
-                  </p>
-                </div>
+                <button
+                  type="button"
+                  onClick={handleConnectStripe}
+                  disabled={isOnboarding}
+                  className="bg-white hover:bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold text-xs px-3.5 py-2.5 rounded-xl inline-flex items-center gap-1.5 transition-all shadow-xs active:scale-97 cursor-pointer w-full sm:w-auto justify-center disabled:opacity-60"
+                >
+                  {isOnboarding ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <RefreshCw className="w-3.5 h-3.5" />}
+                  Update Account
+                </button>
               </div>
-              <button
-                type="button"
-                onClick={triggerOpenBanking}
-                className="bg-primary hover:bg-primary/95 text-white font-bold text-xs px-4 py-2.5 rounded-xl inline-flex items-center gap-1.5 transition-all shadow-md active:scale-97 cursor-pointer w-full sm:w-auto justify-center"
-              >
-                Connect Account
-                <span className="text-[10px]">⚡</span>
-              </button>
-            </div>
+            ) : (
+              <div className="bg-[#F1F5FB]/40 border border-blue-50/70 p-5 rounded-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                <div className="flex items-center gap-3">
+                  <div className="w-11 h-11 bg-primary text-white rounded-2xl flex items-center justify-center shrink-0 shadow-sm shadow-blue-100">
+                    <Landmark className="w-5.5 h-5.5" />
+                  </div>
+                  <div>
+                    <h3 className="text-sm font-bold text-slate-800">
+                      Connect via Open Banking
+                    </h3>
+                    <p className="text-xs font-semibold text-slate-400 mt-0.5">
+                      Verification in seconds. No manual entry needed.
+                    </p>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={handleConnectStripe}
+                  disabled={isOnboarding || isLoadingStatus}
+                  className="bg-primary hover:bg-primary/95 text-white font-bold text-xs px-4 py-2.5 rounded-xl inline-flex items-center gap-1.5 transition-all shadow-md active:scale-97 cursor-pointer w-full sm:w-auto justify-center disabled:opacity-60 disabled:cursor-not-allowed"
+                >
+                  {isOnboarding ? (
+                    <>
+                      <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                      Connecting...
+                    </>
+                  ) : (
+                    <>
+                      Connect Account
+                      <span className="text-[10px]">⚡</span>
+                    </>
+                  )}
+                </button>
+              </div>
+            )}
 
             {/* Divider line */}
             <div className="relative flex items-center justify-center py-4">

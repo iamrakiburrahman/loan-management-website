@@ -78,7 +78,9 @@ export default function Navbar() {
           setTimeout(() => {
             const el = document.querySelector(hash);
             if (el) {
-              el.scrollIntoView({ behavior: "smooth" });
+              const navbarHeight = 85;
+              const targetY = el.getBoundingClientRect().top + window.pageYOffset - navbarHeight;
+              window.scrollTo({ top: targetY, behavior: "smooth" });
             }
             setTimeout(() => {
               isClickNavigatingRef.current = false;
@@ -104,6 +106,12 @@ export default function Navbar() {
           );
           if (matching) {
             setActiveHref(matching.href);
+            const el = document.querySelector(hash);
+            if (el) {
+              const navbarHeight = 85;
+              const targetY = el.getBoundingClientRect().top + window.pageYOffset - navbarHeight;
+              window.scrollTo({ top: targetY, behavior: "smooth" });
+            }
           }
         } else {
           setActiveHref("/");
@@ -201,7 +209,9 @@ export default function Navbar() {
       isClickNavigatingRef.current = true;
 
       if (targetEl) {
-        targetEl.scrollIntoView({ behavior: "smooth" });
+        const navbarHeight = 85;
+        const targetY = targetEl.getBoundingClientRect().top + window.pageYOffset - navbarHeight;
+        window.scrollTo({ top: targetY, behavior: "smooth" });
         window.history.pushState(null, "", item.href);
       }
 
