@@ -25,7 +25,7 @@ export const metadata: Metadata = {
 };
 
 export default function AppSupportPage() {
-  const contactEmail = "support@fawz.app";
+  const contactEmail = "support.fawz@gmail.com";
   const appName = "Fawz";
 
   return (
@@ -34,9 +34,11 @@ export default function AppSupportPage() {
       <header className="sticky top-0 z-50 border-b border-slate-200/80 bg-white/95 backdrop-blur-md">
         <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-3 sm:px-6">
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-800 text-emerald-100 shadow-sm shadow-emerald-900/20 font-bold text-lg">
-              ☪
-            </div>
+            <img
+              src="/fawz-logo.png"
+              alt="Fawz App Logo"
+              className="h-10 w-10 rounded-xl object-cover shadow-sm"
+            />
             <div>
               <span className="block text-sm font-bold tracking-tight text-slate-900 sm:text-base">
                 {appName}
@@ -69,8 +71,11 @@ export default function AppSupportPage() {
       {/* Hero Section */}
       <div className="border-b border-slate-200 bg-linear-to-b from-white to-slate-50/50 py-12 sm:py-16">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 text-center sm:text-left">
-          <div className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50/80 px-3 py-1 text-xs font-semibold text-blue-700 mb-4">
-            <MessageSquare className="h-3.5 w-3.5" />
+          <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl shadow-md overflow-hidden bg-white border border-slate-100">
+            <img src="/fawz-logo.png" alt="Fawz" className="h-full w-full object-cover" />
+          </div>
+          <div className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50/80 px-3 py-1 text-xs font-semibold text-emerald-800 mb-4">
+            <MessageSquare className="h-3.5 w-3.5 text-emerald-700" />
             App Support &amp; Knowledge Base
           </div>
           <h1 className="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl lg:text-5xl">
