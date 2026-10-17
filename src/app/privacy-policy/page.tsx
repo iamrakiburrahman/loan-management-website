@@ -15,8 +15,8 @@ import {
 } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy | Mobile Application",
-  description: "Official privacy policy and user data handling disclosures for our mobile application.",
+  title: "Privacy Policy | Fawz",
+  description: "Official privacy policy and user data handling disclosures for the Fawz mobile application.",
   robots: {
     index: true,
     follow: true,
@@ -25,8 +25,8 @@ export const metadata: Metadata = {
 
 export default function AppPrivacyPolicyPage() {
   const lastUpdated = "October 17, 2026";
-  const contactEmail = "support@dhikrplus.com";
-  const appName = "DHIKR+";
+  const contactEmail = "support@fawz.app";
+  const appName = "Fawz";
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-800 antialiased selection:bg-emerald-100 selection:text-emerald-900">

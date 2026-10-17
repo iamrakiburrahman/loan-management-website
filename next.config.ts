@@ -23,11 +23,6 @@ const nextConfig: NextConfig = {
         destination: "/#faq",
         permanent: false,
       },
-      {
-        source: "/support",
-        destination: "/#support",
-        permanent: false,
-      },
     ];
   },
 };

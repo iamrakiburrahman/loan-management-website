@@ -16,8 +16,8 @@ import {
 } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Support & Help Center | Mobile Application",
-  description: "Official support center, troubleshooting guides, FAQs, and account deletion requests for our mobile app.",
+  title: "Support & Help Center | Fawz",
+  description: "Official support center, troubleshooting guides, FAQs, and account deletion requests for Fawz app.",
   robots: {
     index: true,
     follow: true,
@@ -25,8 +25,8 @@ export const metadata: Metadata = {
 };
 
 export default function AppSupportPage() {
-  const contactEmail = "support@dhikrplus.com";
-  const appName = "DHIKR+";
+  const contactEmail = "support@fawz.app";
+  const appName = "Fawz";
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-800 antialiased selection:bg-emerald-100 selection:text-emerald-900">
@@ -216,16 +216,26 @@ export default function AppSupportPage() {
                 </h3>
                 <ol className="list-decimal list-inside space-y-2 text-xs sm:text-sm text-red-900">
                   <li>
-                    <strong>From inside the app:</strong> Open <span className="font-semibold">{appName}</span> &gt; Navigate to <strong>Settings</strong> &gt; Select <strong>&ldquo;Delete Account&rdquo;</strong> &gt; Confirm deletion.
+                    <strong>From inside the Fawz app:</strong> Open <span className="font-semibold">{appName}</span> &gt; Navigate to <strong>Profile</strong> &gt; Select <strong>&ldquo;Account Setting&rdquo;</strong> &gt; Tap <strong>&ldquo;Delete Account&rdquo;</strong> &gt; Confirm deletion.
                   </li>
                   <li>
-                    <strong>Via web / email request (without installing the app):</strong> Send an email from the registered email address to{" "}
-                    <a href={`mailto:${contactEmail}?subject=Account%20and%20Data%20Deletion%20Request`} className="font-bold underline">
-                      {contactEmail}
-                    </a>{" "}
-                    with the subject line <code className="bg-red-100 px-1.5 py-0.5 rounded text-red-800 text-xs font-mono">Account and Data Deletion Request</code>.
+                    <strong>Via web / email request:</strong> Submit your request on our online deletion portal or email us directly.
                   </li>
                 </ol>
+
+                <div className="mt-4 overflow-hidden rounded-xl border border-red-200 bg-white p-2">
+                  <Link href="/delete-account" className="block group">
+                    <img
+                      src="/fawz-delete-guide.png"
+                      alt="Fawz Account Deletion Visual Walkthrough"
+                      className="w-full h-auto max-h-48 object-cover object-top rounded-lg transition duration-200 group-hover:opacity-90"
+                    />
+                    <div className="pt-2 pb-1 text-center text-xs font-semibold text-red-700 group-hover:underline">
+                      View full visual walkthrough &amp; submit web deletion request &rarr;
+                    </div>
+                  </Link>
+                </div>
+
                 <div className="mt-4 flex flex-wrap items-center gap-3">
                   <Link
                     href="/delete-account"
